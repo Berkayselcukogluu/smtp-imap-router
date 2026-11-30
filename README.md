@@ -3,9 +3,6 @@
 An interactive app for working with SMTP and IMAP systems to understand email forwarding workflows, built with Flask, SQLAlchemy, and Groqcloud.
 
 By default, the project runs in **Simulation Mode** with mock department email addresses (`it@company.local`, `hr@company.local`, etc.) and a built in **Send Bot Email** simulator in the web UI, so anyone can clone the repository and test the complete routing workflow locally without connecting a real IMAP or SMTP server. When ready for production, switching a few variables in `.env` enables live IMAP inbox polling and real SMTP delivery.
-
-Repository: [https://github.com/Berkayselcukogluu/smtp-imap-router](https://github.com/Berkayselcukogluu/smtp-imap-router)
-
 ---
 
 ## How It Works
