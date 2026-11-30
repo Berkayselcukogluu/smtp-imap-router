@@ -16,7 +16,7 @@ cd smtp-imap-router
 ## How It Works
 
 1. **Incoming Email Ingestion**
-   - **Simulation Mode (default):** Click **Send Bot Email** (random realistic scenario) or **Compose Test Email** (custom sender, subject, and body) directly from the sidebar in the web interface.
+   - **Simulation Mode (default):** Click **Send Bot Email** (random realistic scenario) or **Compose Test Email** (custom sender, subject, and body) directly from the bottom-right panel in the web interface.
    - **Live Mode (optional):** A background worker polls an IMAP inbox (`UNSEEN` messages) at a configurable interval.
 2. **Duplicate Protection**
    - Emails from the same sender with the same subject within `DUPLICATE_WINDOW_MINUTES` (default: 30 minutes) are automatically skipped.
@@ -47,6 +47,7 @@ cd smtp-imap-router
 | `static/` | Frontend logic (`main.js`) and stylesheets (`style.css`, `mail_styles.css`) |
 
 ---
+
 ## Screenshots
 
 <img width="1920" height="1080" alt="screenshot1" src="https://github.com/user-attachments/assets/af9bedf0-e213-4282-9a34-73965cccb5cb" />
@@ -102,9 +103,9 @@ python app.py
 
 Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser:
 
-- Click **Send Bot Email** in the left sidebar to dispatch a realistic incoming email and watch it get classified, auto-replied, and routed to a mock department inbox (`it@company.local`, `hr@company.local`, etc.).
+- Click **Send Bot Email** in the bottom-right panel to dispatch a realistic incoming email and watch it get classified, auto-replied, and routed to a mock department inbox (`it@company.local`, `hr@company.local`, etc.).
 - Click **Compose Test Email** to write your own test email and verify how the AI routes it.
-- Switch between **IT**, **HR**, **Marketing**, **Accounting**, **Operations**, and **General** tabs (and toggle **Incoming** / **Outgoing** under **Filter**) to inspect stored emails.
+- Switch between **IT**, **HR**, **Marketing**, **Accounting**, **Operations**, and **General** tabs in the top navigation bar (and switch between the **Incoming** and **Outgoing** options) to inspect stored emails.
 - Ask questions in the **Home** chat assistant (for example, *"How many emails arrived today?"* or *"Summarize the latest IT emails"*).
 
 ---
@@ -196,5 +197,3 @@ python manage.py check-mail
 | `DELETE` | `/chat/sessions` | Clears all saved chat history |
 | `GET` | `/get-email-stats` | Returns JSON counts of incoming and outgoing emails per department |
 | `GET` | `/debug-db` | Returns schema info, simulation flags, department recipients, and the latest 10 records |
-
----
