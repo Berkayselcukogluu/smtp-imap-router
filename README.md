@@ -57,7 +57,7 @@ cd smtp-imap-router
 <img width="1920" height="1080" alt="screenshot4" src="https://github.com/user-attachments/assets/977e9a81-8bf7-46d1-9e1b-42049728e091" />
 
 
-### 2. Create a virtual environment and install dependencies
+### Create a virtual environment and install dependencies
 
 **Windows (PowerShell):**
 
@@ -75,7 +75,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### Configure environment variables
 
 Copy `.env.example` to `.env` and add your Groq API key:
 
@@ -92,7 +92,7 @@ GROQ_MODEL=qwen/qwen3.8-27b
 
 All mail settings in `.env.example` are pre-configured for safe local testing (`MAIL_POLLING_ENABLED=false`, `MAIL_DRY_RUN=true`, and `@company.local` mock department addresses).
 
-### 4. Start the application
+### Start the application
 
 ```powershell
 python app.py
@@ -196,7 +196,3 @@ python manage.py check-mail
 | `GET` | `/debug-db` | Returns schema info, simulation flags, department recipients, and the latest 10 records |
 
 ---
-
-## Author
-
-**Berkay Selcukoglu** - [https://github.com/Berkayselcukogluu](https://github.com/Berkayselcukogluu)
