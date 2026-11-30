@@ -47,12 +47,15 @@ cd smtp-imap-router
 | `static/` | Frontend logic (`main.js`) and stylesheets (`style.css`, `mail_styles.css`) |
 
 ---
+## Screenshots
 
 <img width="1920" height="1080" alt="screenshot1" src="https://github.com/user-attachments/assets/af9bedf0-e213-4282-9a34-73965cccb5cb" />
 <img width="1905" height="1079" alt="screenshot2" src="https://github.com/user-attachments/assets/b538dd8b-4388-42fa-b976-bd9f9c2f9b7e" />
 <img width="1920" height="1080" alt="screenshot3" src="https://github.com/user-attachments/assets/433c6486-cc98-466e-946b-0a26ec0ec618" />
 <img width="1920" height="1080" alt="screenshot5" src="https://github.com/user-attachments/assets/8830f165-248f-4ffb-9f1d-cc446307fa77" />
 <img width="1920" height="1080" alt="screenshot4" src="https://github.com/user-attachments/assets/977e9a81-8bf7-46d1-9e1b-42049728e091" />
+
+---
 
 ## Quick Start (Simulation Mode - No Mail Server Needed)
 
