@@ -1,0 +1,6 @@
+Flask>=3.0
+SQLAlchemy>=2.0
+python-dotenv>=1.0
+groq>=0.9
+# Only required when DATABASE_URL points to SQL Server
+pyodbc>=5.0

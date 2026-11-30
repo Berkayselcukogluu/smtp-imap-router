@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMTP Mail Router</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='mail_styles.css') }}">
+    <!-- Markdown parser and HTML sanitizer for chat responses -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+</head>
+<body>
+    {% set nav_tabs = [
+        ('Home', 'Home'),
+        ('IT', 'IT'),
+        ('HR', 'HR'),
+        ('Marketing', 'Marketing'),
+        ('Accounting', 'Accounting'),
+        ('Operations', 'Operations'),
+        ('General', 'General')
+    ] %}
+    <div class="app-shell">
+        <!-- Top Department Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="topbar-brand">
+                    <a href="{{ url_for('index', dept='Home') }}" class="brand-link">
+                        <span class="brand-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+                                <polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </span>
+                        <span class="brand-title">SMTP Mail Router</span>
+                    </a>
+                </div>
+
+                <nav class="topbar-nav" aria-label="Departments">
+                    {% for value, label in nav_tabs %}
+                    <button
+                        type="button"
+                        class="nav-tab {% if selected_dept == value %}active{% endif %}"
+                        onclick="changeDepartment('{{ value }}')"
+                    >
+                        {{ label }}
+                    </button>
+                    {% endfor %}
+                </nav>
+            </div>
+        </header>
+
+        <main class="content">
+            {% if selected_dept == 'Home' %}
+                <div class="chat-workspace">
+                    <!-- Persistent Message History Panel -->
+                    <aside class="chat-history-sidebar" aria-label="Message history">
+                        <div class="chat-history-header">
+                            <h2 class="chat-history-title">Message History</h2>
+                            <button type="button" id="new-chat-btn" class="new-chat-btn" title="Start a new conversation">
+                                + New Chat
+                            </button>
+                        </div>
+
+                        <div class="chat-history-list" id="chat-history-list">
+                            {% for s in chat_sessions %}
+                            <div class="history-item {% if s.id == active_session_id %}active{% endif %}" data-session-id="{{ s.id }}">
+                                <button type="button" class="history-item-select" data-select-session="{{ s.id }}">
+                                    <span class="history-item-title">{{ s.title }}</span>
+                                    <span class="history-item-meta">{{ s.updated_at }} | {{ s.message_count }} msgs</span>
+                                </button>
+                                <button type="button" class="history-delete-btn" data-delete-session="{{ s.id }}" title="Delete conversation">&times;</button>
+                            </div>
+                            {% else %}
+                            <div class="history-empty" id="history-empty">
+                                No saved conversations yet. Ask a question to save your chat history.
+                            </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="chat-history-footer">
+                            <button type="button" id="clear-history-btn" class="clear-history-btn {% if not chat_sessions %}hidden{% endif %}">
+                                Clear All History
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- Chatbot Main Area -->
+                    <div class="chatbot-main-container">
+                        <div class="chat-messages-area" id="chat-messages">
+                            <div class="ai-response-card" id="welcome-card">
+                                <div class="ai-avatar" aria-hidden="true">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 3L14.5 8.5L20 11L14.5 13.5L12 19L9.5 13.5L4 11L9.5 8.5L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                    </svg>
+                                </div>
+                                <div class="ai-message" id="groq_response">
+                                    Hello! How can I help you? Use <strong>Send Bot Email</strong> in the bottom-right panel to generate incoming department traffic, or ask questions here about your routed emails. Every conversation is saved in your message history.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Panel -->
+                        <div class="chat-input-container">
+                            <div class="chat-input-panel">
+                                <div class="input-wrapper">
+                                    <textarea
+                                        id="chat_bot"
+                                        name="chat_bot"
+                                        placeholder="Ask your mail assistant a question..."
+                                        rows="1"
+                                    ></textarea>
+                                    <div class="input-actions">
+                                        <button type="button" class="animated-send-btn" title="Send">
+                                            <div class="svg-wrapper-1">
+                                                <div class="svg-wrapper">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18">
+                                                        <path fill="none" d="M0 0h24v24H0z"></path>
+                                                        <path fill="currentColor" d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"></path>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                            <span>Send</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="input-suggestions">
+                                    <button type="button" class="suggestion-chip">Statistics for the last week</button>
+                                    <button type="button" class="suggestion-chip">Emails sent to the IT department</button>
+                                    <button type="button" class="suggestion-chip">Which topics do most emails cover?</button>
+                                    <button type="button" class="suggestion-chip">How many emails arrived today?</button>
+                                    <button type="button" class="suggestion-chip">General statistics</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                {% set scope = 'All Departments' if selected_dept == all_departments else selected_dept ~ ' Department' %}
+                <div class="mail-section">
+                    <div class="mail-header">
+                        <div class="mail-title-group">
+                            <h1 class="dept-page-title">{{ scope }} - {% if mail_type == 'incoming' %}Incoming{% else %}Outgoing{% endif %} Email Records</h1>
+                            {% if selected_dept != all_departments and dept_recipient %}
+                            <span class="dept-target-badge">Department address: {{ dept_recipient }}</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="mail-toolbar">
+                            <!-- Incoming / Outgoing Option Selector -->
+                            <div class="mail-type-options" role="radiogroup" aria-label="Email direction">
+                                <input
+                                    type="radio"
+                                    name="email_filter"
+                                    id="incoming"
+                                    value="incoming"
+                                    {% if mail_type == 'incoming' %}checked{% endif %}
+                                    onchange="changeMailType('{{ selected_dept }}', 'incoming')"
+                                >
+                                <label for="incoming" class="mail-type-option">Incoming</label>
+
+                                <input
+                                    type="radio"
+                                    name="email_filter"
+                                    id="outgoing"
+                                    value="outgoing"
+                                    {% if mail_type == 'outgoing' %}checked{% endif %}
+                                    onchange="changeMailType('{{ selected_dept }}', 'outgoing')"
+                                >
+                                <label for="outgoing" class="mail-type-option">Outgoing</label>
+                            </div>
+
+                            <div class="search-container">
+                                <input type="text" id="id-search" placeholder="Search by ID..." class="search-input">
+                                <button type="button" id="clear-search" class="clear-search-btn" title="Clear search">&times;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="mail-table">
+                            {% if mail_type == 'incoming' %}
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email Subject</th>
+                                    <th>Email Content</th>
+                                    <th>Sender Address</th>
+                                    <th>Department</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in records %}
+                                <tr class="mail-row" data-id="{{ row.id }}" data-type="incoming">
+                                    <td>{{ row.id }}</td>
+                                    <td class="title-cell">{{ row.subject }}</td>
+                                    <td class="content-cell">
+                                        <div class="content-preview">{{ row.body }}</div>
+                                    </td>
+                                    <td>{{ row.sender }}</td>
+                                    <td><span class="dept-pill">{{ row.department }}</span></td>
+                                    <td>{{ row.received_at }}</td>
+                                </tr>
+                                <tr class="mail-details-row" id="details-{{ row.id }}" style="display: none;">
+                                    <td colspan="6">
+                                        <div class="mail-details-content">
+                                            <div class="loading-spinner" style="display: none;">
+                                                <div class="spinner"></div>
+                                                Loading content...
+                                            </div>
+                                            <div class="mail-full-content"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr class="empty-table-row"><td colspan="6">No incoming email records found. Click "Send Bot Email" at the bottom right to generate test traffic.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                            {% else %}
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email Subject</th>
+                                    <th>Sent Content</th>
+                                    <th>Recipient Address</th>
+                                    <th>Type</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in records %}
+                                <tr class="mail-row" data-id="{{ row.id }}" data-type="outgoing">
+                                    <td>{{ row.id }}</td>
+                                    <td class="title-cell">{{ row.subject }}</td>
+                                    <td class="content-cell">
+                                        <div class="content-preview">{{ row.body }}</div>
+                                    </td>
+                                    <td>{{ row.recipient }}</td>
+                                    <td>
+                                        <span class="type-pill {% if row.message_type == 'auto_reply' %}reply{% else %}notify{% endif %}">
+                                            {% if row.message_type == 'auto_reply' %}Auto reply{% else %}Notification{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>{{ row.sent_at }}</td>
+                                </tr>
+                                <tr class="mail-details-row" id="details-{{ row.id }}" style="display: none;">
+                                    <td colspan="6">
+                                        <div class="mail-details-content">
+                                            <div class="loading-spinner" style="display: none;">
+                                                <div class="spinner"></div>
+                                                Loading content...
+                                            </div>
+                                            <div class="mail-full-content"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr class="empty-table-row"><td colspan="6">No outgoing email records found. Click "Send Bot Email" at the bottom right to generate test traffic.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                            {% endif %}
+                        </table>
+                    </div>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <!-- Bottom-Right Test Mail Panel -->
+    <aside class="bot-floating-panel" aria-label="Test email controls">
+        <button type="button" id="open-custom-bot-btn" class="bot-secondary-btn">
+            Compose Test Email
+        </button>
+        <button type="button" id="send-bot-mail-btn" class="bot-primary-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span id="send-bot-mail-label">Send Bot Email</span>
+        </button>
+    </aside>
+
+    <!-- Custom Test Email Modal -->
+    <div id="bot-mail-modal" class="bot-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="bot-modal-title">
+        <div class="bot-modal">
+            <div class="bot-modal-header">
+                <h2 id="bot-modal-title">Compose Test Email</h2>
+                <button type="button" id="close-custom-bot-btn" class="bot-modal-close" title="Close">&times;</button>
+            </div>
+            <p class="bot-modal-subtitle">
+                Send a custom message into the router without a real SMTP server. The AI will classify the department, generate an auto-reply, and forward a summary to the mock department inbox.
+            </p>
+            <form id="custom-bot-form" class="bot-modal-form">
+                <label class="bot-field">
+                    <span>Sender Email</span>
+                    <input type="email" id="bot-sender-input" value="alex.carter@client.local" required>
+                </label>
+                <label class="bot-field">
+                    <span>Subject</span>
+                    <input type="text" id="bot-subject-input" placeholder="e.g. Duplicate charge on monthly invoice" required>
+                </label>
+                <label class="bot-field">
+                    <span>Message Body</span>
+                    <textarea id="bot-body-input" rows="5" placeholder="Write an email to see which department it gets routed to..." required></textarea>
+                </label>
+                <div class="bot-modal-actions">
+                    <button type="button" id="load-bot-sample-btn" class="bot-secondary-btn">Load Random Sample</button>
+                    <button type="submit" id="submit-custom-bot-btn" class="bot-primary-btn">Send Through Router</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main JavaScript file -->
+    <script>
+        window.mailType = {{ mail_type|tojson }};
+        window.selectedDept = {{ selected_dept|tojson }};
+        window.activeSessionId = {{ active_session_id|tojson }};
+        window.initialMessages = {{ initial_messages|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+
+    <!-- Email notification -->
+    <div id="email-notification" class="email-notification hidden">
+        <div class="notification-content">
+            <div class="notification-icon">
+                <svg class="bell" viewBox="0 0 448 512" width="18" height="18">
+                    <path d="M224 0c-17.7 0-32 14.3-32 32V49.9C119.5 61.4 64 124.2 64 200v33.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416H424c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4V200c0-75.8-55.5-138.6-128-150.1V32c0-17.7-14.3-32-32-32zm0 96h8c57.4 0 104 46.6 104 104v33.4c0 47.9 13.9 94.6 39.7 134.6H72.3C98.1 328 112 281.3 112 233.4V200c0-57.4 46.6-104 104-104h8zm64 352H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"></path>
+                </svg>
+                <div class="notification-dot"></div>
+            </div>
+            <div class="notification-text">
+                <div class="notification-title" id="notification-title">New Email</div>
+                <div class="notification-message" id="notification-message">You have received a new email message</div>
+                <a id="notification-action-link" class="notification-action-link hidden" href="#">Open Department</a>
+            </div>
+            <button type="button" class="notification-close" onclick="hideEmailNotification()">&times;</button>
+        </div>
+    </div>
+</body>
+</html>
