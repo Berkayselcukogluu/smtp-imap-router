@@ -4,6 +4,13 @@ An interactive app for working with SMTP and IMAP systems to understand email fo
 
 By default, the project runs in **Simulation Mode** with mock department email addresses (`it@company.local`, `hr@company.local`, etc.) and a built in **Send Bot Email** simulator in the web UI, so anyone can clone the repository and test the complete routing workflow locally without connecting a real IMAP or SMTP server. When ready for production, switching a few variables in `.env` enables live IMAP inbox polling and real SMTP delivery.
 
+### Clone the repository
+
+```bash
+git clone https://github.com/Berkayselcukogluu/smtp-imap-router.git
+cd smtp-imap-router
+```
+
 ---
 
 ## How It Works
@@ -42,13 +49,6 @@ By default, the project runs in **Simulation Mode** with mock department email a
 ---
 
 ## Quick Start (Simulation Mode - No Mail Server Needed)
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Berkayselcukogluu/smtp-imap-router.git
-cd smtp-imap-router
-```
 
 <img width="1920" height="1080" alt="screenshot1" src="https://github.com/user-attachments/assets/af9bedf0-e213-4282-9a34-73965cccb5cb" />
 <img width="1905" height="1079" alt="screenshot2" src="https://github.com/user-attachments/assets/b538dd8b-4388-42fa-b976-bd9f9c2f9b7e" />
