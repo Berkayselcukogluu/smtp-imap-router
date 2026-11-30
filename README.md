@@ -1,4 +1,4 @@
-# SMTP-IMAP Router 
+# IMAP and SMTP Router 
 
 An interactive app for working with SMTP and IMAP systems to understand email forwarding workflows, built with Flask, SQLAlchemy, and Groqcloud.
 
