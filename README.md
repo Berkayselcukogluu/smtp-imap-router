@@ -1,10 +1,15 @@
-# SMTP / IMAP Router
+# IMAP and SMTP Router 
 
-An AI-powered email classification, auto-reply, and department routing dashboard built with Flask, SQLAlchemy, and Groq LLMs.
+An interactive app for working with SMTP and IMAP systems to understand email forwarding workflows, built with Flask, SQLAlchemy, and Groqcloud.
 
-By default, the project runs in **Simulation Mode** with mock department email addresses (`it@company.local`, `hr@company.local`, etc.) and a built-in **Send Bot Email** simulator in the web UI, so anyone can clone the repository and test the complete routing workflow locally without connecting a real IMAP or SMTP server. When ready for production, switching a few variables in `.env` enables live IMAP inbox polling and real SMTP delivery.
+By default, the project runs in **Simulation Mode** with mock department email addresses (`it@company.local`, `hr@company.local`, etc.) and a built in **Send Bot Email** simulator in the web UI, so anyone can clone the repository and test the complete routing workflow locally without connecting a real IMAP or SMTP server. When ready for production, switching a few variables in `.env` enables live IMAP inbox polling and real SMTP delivery.
 
-Repository: [https://github.com/Berkayselcukogluu/smtp-imap-router](https://github.com/Berkayselcukogluu/smtp-imap-router)
+### Clone the repository
+
+```bash
+git clone https://github.com/Berkayselcukogluu/smtp-imap-router.git
+cd smtp-imap-router
+```
 
 ---
 
@@ -42,17 +47,19 @@ Repository: [https://github.com/Berkayselcukogluu/smtp-imap-router](https://gith
 | `static/` | Frontend logic (`main.js`) and stylesheets (`style.css`, `mail_styles.css`) |
 
 ---
+## Screenshots
+
+<img width="1920" height="1080" alt="screenshot1" src="https://github.com/user-attachments/assets/af9bedf0-e213-4282-9a34-73965cccb5cb" />
+<img width="1905" height="1079" alt="screenshot2" src="https://github.com/user-attachments/assets/b538dd8b-4388-42fa-b976-bd9f9c2f9b7e" />
+<img width="1920" height="1080" alt="screenshot3" src="https://github.com/user-attachments/assets/433c6486-cc98-466e-946b-0a26ec0ec618" />
+<img width="1920" height="1080" alt="screenshot5" src="https://github.com/user-attachments/assets/8830f165-248f-4ffb-9f1d-cc446307fa77" />
+<img width="1920" height="1080" alt="screenshot4" src="https://github.com/user-attachments/assets/977e9a81-8bf7-46d1-9e1b-42049728e091" />
+
+---
 
 ## Quick Start (Simulation Mode - No Mail Server Needed)
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Berkayselcukogluu/smtp-imap-router.git
-cd smtp-imap-router
-```
-
-### 2. Create a virtual environment and install dependencies
+### Create a virtual environment and install dependencies
 
 **Windows (PowerShell):**
 
@@ -70,7 +77,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Configure environment variables
+### Configure environment variables
 
 Copy `.env.example` to `.env` and add your Groq API key:
 
@@ -87,7 +94,7 @@ GROQ_MODEL=qwen/qwen3.8-27b
 
 All mail settings in `.env.example` are pre-configured for safe local testing (`MAIL_POLLING_ENABLED=false`, `MAIL_DRY_RUN=true`, and `@company.local` mock department addresses).
 
-### 4. Start the application
+### Start the application
 
 ```powershell
 python app.py
@@ -191,7 +198,3 @@ python manage.py check-mail
 | `GET` | `/debug-db` | Returns schema info, simulation flags, department recipients, and the latest 10 records |
 
 ---
-
-## Author
-
-**Berkay Selcukoglu** - [https://github.com/Berkayselcukogluu](https://github.com/Berkayselcukogluu)
