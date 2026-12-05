@@ -50,11 +50,10 @@ cd smtp-imap-router
 
 ## Screenshots
 
-<img width="1920" height="1080" alt="screenshot1" src="https://github.com/user-attachments/assets/af9bedf0-e213-4282-9a34-73965cccb5cb" />
-<img width="1905" height="1079" alt="screenshot2" src="https://github.com/user-attachments/assets/b538dd8b-4388-42fa-b976-bd9f9c2f9b7e" />
-<img width="1920" height="1080" alt="screenshot3" src="https://github.com/user-attachments/assets/433c6486-cc98-466e-946b-0a26ec0ec618" />
-<img width="1920" height="1080" alt="screenshot5" src="https://github.com/user-attachments/assets/8830f165-248f-4ffb-9f1d-cc446307fa77" />
-<img width="1920" height="1080" alt="screenshot4" src="https://github.com/user-attachments/assets/977e9a81-8bf7-46d1-9e1b-42049728e091" />
+<img width="1898" height="911" alt="image" src="https://github.com/user-attachments/assets/c8291a19-d379-4d2c-93c6-f6a9cc10e00a" />
+<img width="1898" height="912" alt="image" src="https://github.com/user-attachments/assets/e9134a06-ac38-41e6-b802-76901d3cae8f" />
+<img width="1237" height="273" alt="image" src="https://github.com/user-attachments/assets/2c171d19-c0fb-4b7e-9709-e1da9db1e0ef" />
+<img width="1228" height="785" alt="image" src="https://github.com/user-attachments/assets/03c922f4-addb-471d-bf19-7fb7b7120c26" />
 
 ---
 
