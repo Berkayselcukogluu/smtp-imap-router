@@ -6,7 +6,7 @@
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
-    padding: 28px 28px 100px;
+    padding: 24px 24px 96px;
 }
 
 .mail-header {
@@ -34,6 +34,7 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.25;
+    text-wrap: balance;
 }
 
 .dept-target-badge {
@@ -62,7 +63,7 @@
     align-items: center;
     background: var(--bg-subtle);
     border: 1px solid var(--border-light);
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 4px;
     gap: 4px;
 }
@@ -79,25 +80,32 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 7px 16px;
-    border-radius: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 8px;
     font-size: 0.86rem;
     font-weight: 600;
     color: var(--text-secondary);
+    white-space: nowrap;
     cursor: pointer;
     user-select: none;
-    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .mail-type-option:hover {
     color: var(--text-primary);
 }
 
+.mail-type-options input[type="radio"]:focus-visible + .mail-type-option {
+    outline: 2px solid var(--yellow-deep);
+    outline-offset: 2px;
+}
+
 .mail-type-options input[type="radio"]:checked + .mail-type-option {
     background: var(--yellow);
     color: var(--text-primary);
     font-weight: 700;
-    box-shadow: 0 1px 4px rgba(212, 177, 6, 0.28);
+    box-shadow: 0 1px 3px rgba(212, 177, 6, 0.24);
 }
 
 /* Search Box */
@@ -111,9 +119,10 @@
 
 .search-input {
     width: 100%;
-    padding: 9px 34px 9px 14px;
+    height: 36px;
+    padding: 0 36px 0 12px;
     border: 1px solid var(--border-strong);
-    border-radius: 10px;
+    border-radius: 8px;
     background: var(--bg-surface);
     color: var(--text-primary);
     font-size: 0.86rem;
@@ -215,14 +224,14 @@
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    padding: 13px 16px;
+    padding: 12px 16px;
     text-align: left;
     border-bottom: 1px solid var(--yellow-border);
     white-space: nowrap;
 }
 
 #mail-table td {
-    padding: 14px 16px;
+    padding: 12px 16px;
     color: var(--text-primary);
     border-bottom: 1px solid var(--border-light);
     vertical-align: middle;
@@ -232,11 +241,17 @@
     border-bottom: none;
 }
 
-/* ID column */
+/* ID and Date columns: tabular numbers */
 #mail-table td:first-child {
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
     color: var(--text-secondary);
     width: 64px;
+}
+
+#mail-table td:last-child {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 #mail-table td.title-cell {
@@ -330,7 +345,7 @@
 }
 
 .mail-details-content {
-    padding: 18px 22px;
+    padding: 16px 20px;
     border-left: 4px solid var(--yellow-deep);
     margin: 12px 16px;
     background: var(--bg-surface);
